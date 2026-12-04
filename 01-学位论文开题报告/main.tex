@@ -18,10 +18,13 @@
 % 每部分另起新页，常规文本自动续页；续页仅重复边框，标题随正文排版。
 \usepackage{eso-pic}
 \geometry{paperwidth=595.2bp,paperheight=841.92bp}
+% 正文统一边距；页码居于外框底线与纸张底边之间。
+\newlength{\ProposalBodyMargin}
+\setlength{\ProposalBodyMargin}{80.4bp}
 \newcommand{\flowpart}[4]{%
 \clearpage
 \ClearShipoutPictureBG
-\newgeometry{left=#2bp,right=\dimexpr\paperwidth-#2bp-#3bp\relax,top=#4bp,bottom=120bp}
+\newgeometry{left=#2bp,right=\dimexpr\paperwidth-#2bp-#3bp\relax,top=\ProposalBodyMargin,bottom=\ProposalBodyMargin,footskip=47.77bp}
 \AddToShipoutPictureBG{\csname CSUFrame\number\numexpr#1-1\relax\endcsname}
 \thispagestyle{plain}\pagestyle{plain}
 \fontsize{10.5bp}{15.6bp}\selectfont\songti

@@ -55,3 +55,5 @@ latexmk -xelatex main.tex
 在 main.tex 的 begin document 前用 `\setlength{\ProposalTitleBeforeSkip}{15.6bp}` 设置标题前空一行，用 `\setlength{\ProposalTitleAfterSkip}{10bp}` 设置标题后间距。
 
 标题前后默认不额外空行。封面信息直接在 `main.tex` 填写；正文文件在其中通过 `\input` 显式加载。编译需使用 XeLaTeX + Biber。
+
+正文各页外框上下留白统一为 72.26bp，正文上下边距统一为 80.4bp；页码在底部外框与纸张底边之间居中。封面与评审表保留原布局。
