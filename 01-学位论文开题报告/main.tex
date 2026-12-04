@@ -3,36 +3,69 @@
 \documentclass[UTF8,zihao=5,fontset=none]{ctexart}
 \usepackage{csu-proposal}
 \input{content/form-layout}
-\input{content/info}
-% 每部分另起新页，常规文本自动续页；原生边框和标题在续页自动绘制。
+% ===== 封面信息：在此直接填写 =====
+% 在花括号中填写信息；保留命令名。
+\newcommand{\InfoA}{} % 姓名
+\newcommand{\InfoB}{} % 学号
+\newcommand{\InfoC}{} % 论文题目
+\newcommand{\InfoD}{} % 课题来源
+\newcommand{\InfoE}{} % 攻读学位
+\newcommand{\InfoF}{} % 指导教师
+\newcommand{\InfoG}{} % 学科专业
+\newcommand{\InfoH}{} % 二级单位
+\newcommand{\InfoI}{} % 填表日期
+% ===== 封面信息结束 =====
+% 每部分另起新页，常规文本自动续页；续页仅重复边框，标题随正文排版。
 \usepackage{eso-pic}
 \geometry{paperwidth=595.2bp,paperheight=841.92bp}
-\newcommand{\flowpart}[5]{%
+\newcommand{\flowpart}[4]{%
 \clearpage
 \ClearShipoutPictureBG
 \newgeometry{left=#2bp,right=\dimexpr\paperwidth-#2bp-#3bp\relax,top=#4bp,bottom=120bp}
 \AddToShipoutPictureBG{\csname CSUFrame\number\numexpr#1-1\relax\endcsname}
-\thispagestyle{empty}\pagestyle{empty}
+\thispagestyle{plain}\pagestyle{plain}
 \fontsize{10.5bp}{15.6bp}\selectfont\songti
 \setlength{\parindent}{2em}\setlength{\parskip}{5bp}\raggedbottom
 \setcounter{section}{\numexpr#1-1\relax}\setcounter{subsection}{0}\setcounter{equation}{0}\setcounter{figure}{0}\setcounter{table}{0}
-\input{#5}
-\par\clearpage
-\ClearShipoutPictureBG}
+}
 % ===== 中南大学底纹开关（两套模板均默认开启）=====
 % 不需要底纹：在下一行最前面加 %，即注释掉 \EnableCSUWatermark。
 % 需要底纹：删除行首 %，恢复下面的启用语句。
 % 该开关控制封面、所有正文续页和评审页；不会改动表格与签字位置。
 \EnableCSUWatermark
 \begin{document}
+\pagenumbering{roman}
 \NativeCover
-\flowpart{2}{81.66}{432.09}{104.4}{content/01}
-\flowpart{3}{91.74}{432.33}{104.4}{content/02}
-\flowpart{4}{91.74}{432.33}{104.4}{content/03}
-\flowpart{5}{91.74}{432.33}{104.4}{content/04}
-\flowpart{6}{81.66}{432.09}{104.4}{content/05}
-\flowpart{7}{81.66}{432.09}{104.4}{content/06}
-\flowpart{8}{81.66}{432.09}{104.4}{content/07}
+% 正文从第 1 页开始，页脚居中显示连续页码。
+\pagenumbering{arabic}
+\flowpart{2}{81.66}{432.09}{80.4}
+\input{content/01}
+\par\clearpage
+\ClearShipoutPictureBG
+\flowpart{3}{91.74}{432.33}{80.4}
+\input{content/02}
+\par\clearpage
+\ClearShipoutPictureBG
+\flowpart{4}{91.74}{432.33}{80.4}
+\input{content/03}
+\par\clearpage
+\ClearShipoutPictureBG
+\flowpart{5}{91.74}{432.33}{80.4}
+\input{content/04}
+\par\clearpage
+\ClearShipoutPictureBG
+\flowpart{6}{81.66}{432.09}{80.4}
+\input{content/05}
+\par\clearpage
+\ClearShipoutPictureBG
+\flowpart{7}{81.66}{432.09}{80.4}
+\input{content/06}
+\par\clearpage
+\ClearShipoutPictureBG
+\flowpart{8}{81.66}{432.09}{80.4}
+\input{content/07}
+\par\clearpage
+\ClearShipoutPictureBG
 % 第八、九、十部分原本就是一张连续表格，整页保留，签字和日期不重新排版。
 \NativeReview
 \end{document}

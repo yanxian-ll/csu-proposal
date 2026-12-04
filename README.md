@@ -15,7 +15,7 @@
 latexmk -xelatex main.tex
 ```
 
-填写 `content/info.tex` 中的封面信息，并根据实际课题修改 `content/01.tex` 至 `content/06.tex` 中的正文示例。第七部分为参考文献列表，由 `content/07.tex` 管理。
+填写 `main.tex` 中的封面信息，并根据实际课题修改 `content/01.tex` 至 `content/06.tex` 中的正文示例。第七部分为参考文献列表，由 `content/07.tex` 管理。
 
 ## 参考文献
 
@@ -25,9 +25,9 @@ latexmk -xelatex main.tex
 
 ## 排版特性
 
-- 每部分从新页开始，正文根据实际长度自动续页，续页重复当前部分的边框和标题。
+- 每部分从新页开始，正文根据实际长度自动续页，续页重复边框，标题仅在部分开头正常排版。
 - 第八、九、十部分为独立整页的连续评审表。
-- 当前示例共 15 页，实际填写时各部分不限制页数。
+- 正文和参考文献使用连续页码，封面与评审页不显示页码；各部分不限制页数。
 - 较长表格可使用 `longtable` 跨页排版；超过单页高度的图片需适当缩小。
 
 ## 底纹设置
@@ -42,10 +42,16 @@ latexmk -xelatex main.tex
 | --- | --- |
 | `main.tex` | 编译入口、各部分页面参数及底纹开关 |
 | `csu-proposal.sty` | 字体、字号、原生绘图工具、图表与公式编号及引用格式 |
-| `content/info.tex` | 姓名、学号等封面信息 |
+| `main.tex` 中的封面信息区域 | 姓名、学号等填写信息 |
 | `content/cover-layout.tex` | 封面文字、横线与填写值位置 |
-| `content/form-layout.tex` | 各部分边框与标题，自动用于续页 |
+| `content/form-layout.tex` | 各部分外框及标题样式，续页仅重复外框 |
 | `content/review-layout.tex` | 第八、九、十部分评审表的文字和线条 |
 | `content/01.tex` 至 `06.tex` | 正文示例，包括编号小节、公式、图表、引用和小结 |
 | `content/07.tex` | 参考文献列表，不含小节、小结、图表或公式 |
 | `references.bib` | BibTeX 格式的参考文献数据库 |
+
+## 标题编辑
+在 content/01.tex 至 content/07.tex 开头直接修改 `\ProposalHeading{标题}`。标题自动换行。
+在 main.tex 的 begin document 前用 `\setlength{\ProposalTitleBeforeSkip}{15.6bp}` 设置标题前空一行，用 `\setlength{\ProposalTitleAfterSkip}{10bp}` 设置标题后间距。
+
+标题前后默认不额外空行。封面信息直接在 `main.tex` 填写；正文文件在其中通过 `\input` 显式加载。编译需使用 XeLaTeX + Biber。
